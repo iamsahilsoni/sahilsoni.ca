@@ -33,6 +33,11 @@ jobs:
         working-directory: ui
       - run: npm run build
         working-directory: ui
+        env:
+          # Backend address from the repository variable API_URL
+          # (Settings > Secrets and variables > Actions > Variables).
+          # Not a secret: it ends up in the public JavaScript. Empty = not connected.
+          VITE_API_URL: ${{ vars.API_URL }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ui/dist
